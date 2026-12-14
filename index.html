@@ -1,0 +1,280 @@
+<div class="app-shell">
+  <header class="topbar">
+    <a class="brand" href="#">
+      <span class="brand-mark">V</span>
+      <span>VYREX<span class="brand-sub">DIGITAL EXCHANGE</span></span>
+    </a>
+
+    <div class="market-status">
+      <span class="live-dot"></span>
+      SIMULATION MODE
+    </div>
+
+    <button class="wallet-btn" id="walletBtn">
+      <span>◈</span> Connect Wallet
+    </button>
+  </header>
+
+  <main class="workspace">
+    <section class="intro">
+      <div>
+        <span class="eyebrow">DECENTRALIZED FINANCE / LAB 001</span>
+        <h1>Swap without <span>boundaries.</span></h1>
+        <p>Explore digital assets through a smarter exchange experience.</p>
+      </div>
+
+      <div class="market-chip">
+        <span class="market-chip__icon">↗</span>
+        <div>
+          <small>MARKET STATUS</small>
+          <strong>Demo environment</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="exchange-layout">
+      <div class="swap-card">
+        <div class="card-header">
+          <div>
+            <span class="eyebrow">EXCHANGE TERMINAL</span>
+            <h2>Token Swap</h2>
+          </div>
+
+          <div class="header-actions">
+            <button class="icon-btn" id="refreshBtn" title="Refresh rates">↻</button>
+            <button class="icon-btn" id="settingsBtn" title="Swap settings">☷</button>
+          </div>
+        </div>
+
+        <div class="settings-panel" id="settingsPanel">
+          <div class="settings-heading">
+            <strong>Transaction settings</strong>
+            <button class="text-btn" id="closeSettings">✕</button>
+          </div>
+
+          <label class="field-label">SLIPPAGE TOLERANCE</label>
+          <div class="slippage-options">
+            <button data-slip="0.1">0.1%</button>
+            <button data-slip="0.5" class="selected">0.5%</button>
+            <button data-slip="1">1.0%</button>
+          </div>
+
+          <label class="field-label" for="customSlippage">CUSTOM SLIPPAGE (%)</label>
+          <input id="customSlippage" type="number" min="0.01" max="50"
+                 step="0.01" placeholder="Enter custom percentage">
+          <p class="settings-note">Higher slippage increases execution uncertainty.</p>
+        </div>
+
+        <div class="asset-box" id="payBox">
+          <div class="asset-meta">
+            <span>You pay</span>
+            <span>Balance: <b id="payBalance">2.40 ETH</b></span>
+          </div>
+
+          <div class="asset-input-row">
+            <input id="payAmount" type="number" min="0" step="any" value="0.5"
+                   aria-label="Amount to pay">
+
+            <button class="token-select" id="payTokenBtn">
+              <span class="token-icon" id="payIcon">Ξ</span>
+              <span id="paySymbol">ETH</span>
+              <span class="caret">⌄</span>
+            </button>
+          </div>
+
+          <div class="asset-bottom">
+            <span id="payUsd">≈ $1,160.90</span>
+            <button class="max-btn" id="maxBtn">USE MAX</button>
+          </div>
+        </div>
+
+        <div class="switch-row">
+          <button class="switch-btn" id="flipBtn" aria-label="Reverse tokens">⇅</button>
+          <span>EXCHANGE PAIR</span>
+        </div>
+
+        <div class="asset-box receive-box" id="receiveBox">
+          <div class="asset-meta">
+            <span>You receive</span>
+            <span>Balance: <b id="receiveBalance">2,841 USDC</b></span>
+          </div>
+
+          <div class="asset-input-row">
+            <input id="receiveAmount" type="text" readonly placeholder="0.00"
+                   aria-label="Estimated amount received">
+
+            <button class="token-select" id="receiveTokenBtn">
+              <span class="token-icon" id="receiveIcon">$</span>
+              <span id="receiveSymbol">USDC</span>
+              <span class="caret">⌄</span>
+            </button>
+          </div>
+
+          <div class="asset-bottom">
+            <span id="receiveUsd">≈ $1,160.90</span>
+            <span class="estimate-label">ESTIMATED</span>
+          </div>
+        </div>
+
+        <div class="rate-strip">
+          <div>
+            <span class="rate-label">EXCHANGE RATE</span>
+            <strong id="rateText">1 ETH = 2,321.80 USDC</strong>
+          </div>
+          <span class="rate-indicator">↗</span>
+        </div>
+
+        <div class="details-panel">
+          <div class="detail-row">
+            <span>Price impact <span class="info-dot" title="Simulated estimate">i</span></span>
+            <strong class="positive" id="priceImpact">0.08%</strong>
+          </div>
+
+          <div class="detail-row">
+            <span>Slippage tolerance</span>
+            <strong id="slippageDisplay">0.50%</strong>
+          </div>
+
+          <div class="detail-row">
+            <span>Network fee <span class="info-dot" title="Illustrative only">i</span></span>
+            <strong id="networkFee">~$4.20</strong>
+          </div>
+
+          <div class="detail-row">
+            <span>Minimum received</span>
+            <strong id="minReceived">1,155.10 USDC</strong>
+          </div>
+        </div>
+
+        <button class="primary-btn" id="reviewBtn">
+          <span>Review swap</span>
+          <span>↗</span>
+        </button>
+
+        <p class="disclaimer">
+          Demo only. No wallet connection or blockchain transaction is performed.
+        </p>
+      </div>
+
+      <aside class="side-column">
+        <section class="side-card market-card">
+          <div class="side-heading">
+            <div>
+              <span class="eyebrow">MARKET OVERVIEW</span>
+              <h3>Asset prices</h3>
+            </div>
+            <span class="status-pill"><span class="live-dot"></span> DEMO</span>
+          </div>
+
+          <div id="marketList" class="market-list"></div>
+
+          <div class="market-footnote">
+            <span class="live-dot"></span>
+            Illustrative prices · Not live market data
+          </div>
+        </section>
+
+        <section class="side-card chart-card">
+          <div class="side-heading">
+            <div>
+              <span class="eyebrow">RATE HISTORY</span>
+              <h3 id="chartTitle">ETH / USDC</h3>
+            </div>
+            <span class="chart-badge">SIMULATED</span>
+          </div>
+
+          <div class="chart-summary">
+            <strong id="chartPrice">$2,321.80</strong>
+            <span id="chartChange">+2.41%</span>
+          </div>
+
+          <div class="chart-wrap">
+            <svg id="rateChart" viewBox="0 0 360 150"
+                 role="img" aria-label="Illustrative exchange rate chart">
+              <defs>
+                <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#55f5cf" stop-opacity=".28"/>
+                  <stop offset="100%" stop-color="#55f5cf" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <path id="chartArea" d="" fill="url(#chartFill)"/>
+              <path id="chartLine" d="" fill="none" stroke="#55f5cf"
+                    stroke-width="2.5" stroke-linecap="round"
+                    stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <div class="chart-legend">
+            <span>Past 24 hours</span>
+            <span>Illustrative data</span>
+          </div>
+        </section>
+
+        <section class="side-card security-card">
+          <div class="security-icon">◇</div>
+          <div>
+            <h3>Built for clarity.</h3>
+            <p>Review exchange estimates and transaction parameters before proceeding.</p>
+          </div>
+        </section>
+      </aside>
+    </section>
+
+    <footer class="app-footer">
+      <span>VYREX <span class="muted">/ INTERACTIVE WEB EXPERIMENT</span></span>
+      <span>DESIGNED FOR THE NEXT EXCHANGE</span>
+    </footer>
+  </main>
+</div>
+
+<div class="modal-backdrop" id="tokenModal">
+  <div class="token-modal">
+    <div class="modal-heading">
+      <div>
+        <span class="eyebrow">ASSET DIRECTORY</span>
+        <h2>Select a token</h2>
+      </div>
+      <button class="icon-btn" id="closeTokenModal">✕</button>
+    </div>
+
+    <input id="tokenSearch" type="search"
+           placeholder="Search name or symbol..." autocomplete="off">
+
+    <div id="tokenList" class="token-list"></div>
+    <p class="modal-note">All balances and prices are simulated.</p>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="reviewModal">
+  <div class="review-modal">
+    <button class="icon-btn review-close" id="closeReview">✕</button>
+    <div class="review-mark">⇄</div>
+    <span class="eyebrow">TRANSACTION PREVIEW</span>
+    <h2>Review your swap</h2>
+    <p class="review-copy">Check your simulated exchange details before continuing.</p>
+
+    <div class="review-asset">
+      <span id="reviewPayIcon" class="token-icon">Ξ</span>
+      <div><small>You pay</small><strong id="reviewPay">0.5 ETH</strong></div>
+    </div>
+
+    <div class="review-arrow">↓</div>
+
+    <div class="review-asset">
+      <span id="reviewReceiveIcon" class="token-icon">$</span>
+      <div><small>Estimated receive</small><strong id="reviewReceive">1,160.90 USDC</strong></div>
+    </div>
+
+    <div class="review-total">
+      <span>Network fee estimate</span>
+      <strong id="reviewFee">$4.20</strong>
+    </div>
+
+    <button class="primary-btn" id="confirmDemoBtn">
+      <span>Run demo preview</span><span>↗</span>
+    </button>
+    <p class="disclaimer">This action does not submit a real transaction.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
