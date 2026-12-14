@@ -12,6 +12,8 @@ The interface combines a streamlined swap experience, carefully structured tradi
 
 With a sophisticated color palette, high-contrast interface elements, subtle accent colors, and carefully balanced layouts, VYREX explores a modern approach to cryptocurrency exchange interface design.
 
+<p align="center"> <img src="VYREX-Digital-Asset-Exchange-Token-Swap-Platform.png" alt="VYREX" width="100%"> </p>
+
 ## ✨ Experience
 
 - Modern digital asset exchange interface
